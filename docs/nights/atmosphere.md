@@ -119,7 +119,7 @@ You set the pack for the whole server in `config.yml`:
 ```yaml
 resourcePack:
   offer: true
-  url: https://bloodnight.docs.eldoria.de/pack/bloodnight.zip
+  url: https://github.com/eldoriarpg/blood-night/releases/latest/download/bloodnight.zip
   required: false
   prompt: "<red>BloodNight would like to show its blood nights with a few extra effects."
   translateMobNames: true

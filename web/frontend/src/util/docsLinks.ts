@@ -6,7 +6,7 @@
 import type {EditorArea} from '~/views/editorview/editorArea'
 
 /** Where BloodNight's documentation is published. */
-export const DOCS_URL = 'https://bloodnight.docs.eldoria.de'
+export const DOCS_URL = 'https://docs.eldoria.de/blood-night'
 
 const PAGES: Record<EditorArea, string> = {
     mobs: '/mobs/custom-mobs',

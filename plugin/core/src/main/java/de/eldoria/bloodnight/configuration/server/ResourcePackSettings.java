@@ -24,7 +24,7 @@ public class ResourcePackSettings {
             prop = @Prop("bloodnight.resourcepack.url"),
             env = @Env("BLOODNIGHT_RESOURCEPACK_URL"),
             description = "Where the resource pack is downloaded from")
-    private String url = "https://bloodnight.docs.eldoria.de/pack/bloodnight.zip";
+    private String url = "https://github.com/eldoriarpg/blood-night/releases/latest/download/bloodnight.zip";
 
     private boolean required = false;
     private String prompt = "<red>BloodNight would like to show its blood nights with a few extra effects.";
