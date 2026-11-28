@@ -92,7 +92,7 @@ function pages() {
   const schema = JSON.parse(readFileSync(sources.schema, 'utf8'))
   const descriptor = parse(readFileSync(sources.descriptor, 'utf8'))
 
-  result.set('_category_.json', JSON.stringify({label: 'Reference', position: 1}, null, 2) + '\n')
+  result.set('_category_.json', JSON.stringify({label: 'Reference', position: 10}, null, 2) + '\n')
   result.set('settings.md', settingsPage(schema))
   result.set('permissions.md', permissionsPage(descriptor))
   for (const [path, page] of nodePages(catalog)) result.set(path, page)
