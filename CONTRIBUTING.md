@@ -20,7 +20,9 @@ The version comes from git (PublishData): a tag `v1.2.0` builds `1.2.0`, everyth
 `gradle.properties` with `-SNAPSHOT`. Never set a version in a build script. Pushes to `main` and version tags
 publish the API to EldoNexus (`maven-releases` / `maven-snapshots`) and the plugin jar to its internal repositories.
 Publishing a GitHub release attaches the resource pack as `bloodnight.zip`; `releases/latest/download/bloodnight.zip`
-serves the one of the newest release. After a release, raise `version` in `gradle.properties` to the next one.
+serves the one of the newest release, which is the plugin's default pack. Until the "Resource Pack" job is done, that
+address has no pack, so check right after publishing that the job is green. After a release, raise `version` in
+`gradle.properties` to the next one.
 
 ## Toolchain
 
