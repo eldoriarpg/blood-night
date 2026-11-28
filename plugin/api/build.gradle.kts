@@ -25,7 +25,7 @@ tasks.javadoc {
         docTitle = "BloodNight API"
         addFileOption("-add-stylesheet", styling.file("bloodnight.css").asFile)
         addFileOption("-add-script", styling.file("bloodnight.js").asFile)
-        bottom = "<a class=\"bn-docs-link\" href=\"/\">BloodNight documentation</a>"
+        bottom = "<a class=\"bn-docs-link\" href=\"https://docs.eldoria.de/blood-night\">BloodNight documentation</a>"
         links(
             "https://docs.oracle.com/en/java/javase/25/docs/api/",
             "https://jd.papermc.io/paper/${libs.versions.paper.get().substringBefore(".build")}/",
