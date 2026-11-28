@@ -39,12 +39,16 @@ import java.util.zip.ZipFile;
  * Descriptions taken from the javadoc in sources jars.
  * <p>
  * Source files are parsed when a class is first asked for. A description is the first sentence of the javadoc, with
- * inline tags reduced to their text and HTML removed; parameters and return values take the first sentence of their
- * {@code @param} and {@code @return} tags. Methods without javadoc of their own take it from the method they override,
- * searching superclasses and interfaces.
+ * inline tags reduced to their text and HTML removed; an inline {@code {@return …}} reads "Returns …", as in the
+ * rendered javadoc. Parameters and return values take the first sentence of their {@code @param} and
+ * {@code @return} tags. Methods without javadoc of their own, or with only {@code {@inheritDoc}}, take it from the
+ * method they override, searching superclasses and interfaces.
  */
 public final class JavadocDocumentation implements Documentation, AutoCloseable {
-    private static final Pattern INLINE_TAG = Pattern.compile("\\{@(?:link|linkplain|code|literal|value)\\s+([^}]*)}");
+    private static final Pattern INLINE_TAG = Pattern.compile("\\{@(link|linkplain|code|literal|value)\\s+([^}]*)}");
+    private static final Pattern PACKAGE = Pattern.compile("^(?:[a-z_][a-z0-9_]*\\.)+");
+    private static final Pattern RETURN_TAG = Pattern.compile("\\{@return\\s+([^}]*)}");
+    private static final Pattern INHERIT_DOC_TAG = Pattern.compile("\\{@inheritDoc}");
     private static final Pattern HTML = Pattern.compile("<[^>]+>");
     private static final Pattern SENTENCE_END = Pattern.compile("(?<=[.!?])\\s");
 
@@ -238,17 +242,29 @@ public final class JavadocDocumentation implements Documentation, AutoCloseable 
         Matcher tags = INLINE_TAG.matcher(text);
         StringBuilder plain = new StringBuilder();
         while (tags.find()) {
-            String target = tags.group(1).trim();
-            String label = target.contains(" ")
-                    ? target.substring(target.indexOf(' ') + 1)
-                    : target.substring(target.lastIndexOf('#') + 1);
-            tags.appendReplacement(plain, Matcher.quoteReplacement(label));
+            String content = tags.group(2).trim();
+            String shown = tags.group(1).startsWith("link") ? linkLabel(content) : content;
+            tags.appendReplacement(plain, Matcher.quoteReplacement(shown));
         }
         tags.appendTail(plain);
+        String resolved = RETURN_TAG
+                .matcher(INHERIT_DOC_TAG.matcher(plain).replaceAll(""))
+                .replaceAll(result ->
+                        Matcher.quoteReplacement("Returns " + result.group(1).trim() + "."));
         String cleaned =
-                HTML.matcher(plain).replaceAll("").replaceAll("\\s+", " ").trim();
+                HTML.matcher(resolved).replaceAll("").replaceAll("\\s+", " ").trim();
         String[] sentences = SENTENCE_END.split(cleaned, 2);
         return sentences[0].trim();
+    }
+
+    /**
+     * The text a link shows: its label when it has one, else the member it points at, else the type without its
+     * package.
+     */
+    private static String linkLabel(String target) {
+        if (target.contains(" ")) return target.substring(target.indexOf(' ') + 1);
+        if (target.contains("#")) return target.substring(target.lastIndexOf('#') + 1);
+        return PACKAGE.matcher(target).replaceFirst("");
     }
 
     @Override

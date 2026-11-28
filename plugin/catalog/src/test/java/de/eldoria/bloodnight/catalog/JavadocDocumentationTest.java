@@ -7,7 +7,9 @@ package de.eldoria.bloodnight.catalog;
 
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -60,6 +62,37 @@ class JavadocDocumentationTest {
     @Test
     void nestedTypesAreFound() {
         assertTrue(docs.of(EntityDamageEvent.DamageCause.class).isPresent());
+    }
+
+    @Test
+    void returnTagsReadAsAReturnSentence() throws NoSuchMethodException {
+        String text = docs.of(Entity.class.getMethod("getRemovalReason")).orElseThrow();
+
+        assertTrue(text.startsWith("Returns the reason"), text);
+        assertEquals(-1, text.indexOf('{'), text);
+    }
+
+    @Test
+    void inheritedDocTagsTakeTheOverriddenJavadoc() throws NoSuchMethodException {
+        String text = docs.of(Player.class.getMethod("getName")).orElseThrow();
+
+        assertTrue(text.toLowerCase().contains("name"), text);
+        assertEquals(-1, text.indexOf('{'), text);
+    }
+
+    @Test
+    void returnTagsKeepTheirInnerTagsAsText() {
+        assertEquals(
+                "Returns the amount of Items.",
+                JavadocDocumentation.firstSentence("{@return the amount of {@link org.bukkit.Item Items}} More text."));
+    }
+
+    @Test
+    void linksToQualifiedTypesShowTheTypeWithoutItsPackage() {
+        assertEquals(
+                "Gets the CreatureSpawnEvent.SpawnReason of this entity.",
+                JavadocDocumentation.firstSentence(
+                        "Gets the {@link org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason} of this entity."));
     }
 
     @Test
