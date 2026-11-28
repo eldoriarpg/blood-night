@@ -4,7 +4,7 @@ description: "The world: every node of this group, with its inputs and outputs."
 sidebar_position: 21
 ---
 
-{/* Made by scripts/generate-docs.mjs. Change the plugin, then run ./toolchain.sh docs-generate. */}
+<!-- Made by scripts/generate-docs.mjs. Change the plugin, then run ./toolchain.sh docs-generate. -->
 
 # The world
 

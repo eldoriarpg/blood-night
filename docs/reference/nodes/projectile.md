@@ -4,7 +4,7 @@ description: "Projectiles: every node of this group, with its inputs and outputs
 sidebar_position: 16
 ---
 
-{/* Made by scripts/generate-docs.mjs. Change the plugin, then run ./toolchain.sh docs-generate. */}
+<!-- Made by scripts/generate-docs.mjs. Change the plugin, then run ./toolchain.sh docs-generate. -->
 
 # Projectiles
 
@@ -49,7 +49,7 @@ Changes the properties of a Projectile that are given, the others stay as they a
 | Default Gravity | Number | Returns the default acceleration due to gravity (in blocks per tick). |
 | Empty | Boolean | Check if a vehicle has passengers. |
 | Entity Id | Integer | Returns the network protocol ID for this entity. |
-| Entity Spawn Reason | SpawnReason | \{@return the org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason that initially spawned this entity or null if not yet spawned\} |
+| Entity Spawn Reason | SpawnReason | {@return the org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason that initially spawned this entity or null if not yet spawned} |
 | Facing | BlockFace | Get the closest cardinal BlockFace direction an entity is currently facing. |
 | Fall Distance | Float | Returns the distance this entity has fallen |
 | Fire Ticks | Integer | Returns the entity's current fire ticks (ticks before the entity stops being on fire). |
@@ -81,7 +81,7 @@ Changes the properties of a Projectile that are given, the others stay as they a
 | Pitch | Float | Gets this entity's pitch |
 | Portal Cooldown | Integer | Gets the period of time (in ticks) before this entity can use a portal. |
 | Pose | Pose | Gets the entity's current pose. |
-| Removal Reason | RemovalReason | \{@return the reason this entity was removed\} |
+| Removal Reason | RemovalReason | {@return the reason this entity was removed} |
 | Remove Event Cause | Cause | Gets the cause used for this entity's remove event. |
 | Scoreboard Entry Name | Text | Gets the string name of the entity used to track it in Scoreboards. |
 | Scoreboard Tags | Set&lt;Text&gt; | Returns a set of tags for this entity. |
@@ -133,7 +133,7 @@ Reads the properties of a Projectile
 | Default Gravity | Number | Returns the default acceleration due to gravity (in blocks per tick). |
 | Empty | Boolean | Check if a vehicle has passengers. |
 | Entity Id | Integer | Returns the network protocol ID for this entity. |
-| Entity Spawn Reason | SpawnReason | \{@return the org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason that initially spawned this entity or null if not yet spawned\} |
+| Entity Spawn Reason | SpawnReason | {@return the org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason that initially spawned this entity or null if not yet spawned} |
 | Facing | BlockFace | Get the closest cardinal BlockFace direction an entity is currently facing. |
 | Fall Distance | Float | Returns the distance this entity has fallen |
 | Fire Ticks | Integer | Returns the entity's current fire ticks (ticks before the entity stops being on fire). |
@@ -165,7 +165,7 @@ Reads the properties of a Projectile
 | Pitch | Float | Gets this entity's pitch |
 | Portal Cooldown | Integer | Gets the period of time (in ticks) before this entity can use a portal. |
 | Pose | Pose | Gets the entity's current pose. |
-| Removal Reason | RemovalReason | \{@return the reason this entity was removed\} |
+| Removal Reason | RemovalReason | {@return the reason this entity was removed} |
 | Remove Event Cause | Cause | Gets the cause used for this entity's remove event. |
 | Scoreboard Entry Name | Text | Gets the string name of the entity used to track it in Scoreboards. |
 | Scoreboard Tags | Set&lt;Text&gt; | Returns a set of tags for this entity. |

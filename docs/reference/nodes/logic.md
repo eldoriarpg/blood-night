@@ -4,7 +4,7 @@ description: "Logic: every node of this group, with its inputs and outputs."
 sidebar_position: 10
 ---
 
-{/* Made by scripts/generate-docs.mjs. Change the plugin, then run ./toolchain.sh docs-generate. */}
+<!-- Made by scripts/generate-docs.mjs. Change the plugin, then run ./toolchain.sh docs-generate. -->
 
 # Logic
 

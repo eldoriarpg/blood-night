@@ -23,7 +23,7 @@ const sources = {
   descriptor: join(root, 'plugin', 'core', 'build', 'generated', 'plugin-yml', 'Paper', 'paper-plugin.yml'),
 }
 
-const generatedNote = '{/* Made by scripts/generate-docs.mjs. Change the plugin, then run ./toolchain.sh docs-generate. */}'
+const generatedNote = '<!-- Made by scripts/generate-docs.mjs. Change the plugin, then run ./toolchain.sh docs-generate. -->'
 
 const categoryNames = {
   event: 'Triggers and events',
@@ -53,10 +53,10 @@ const categoryNames = {
 
 /**
  * @param {string} text any text from the catalog or schema
- * @returns {string} the text safe as MDX prose: no tags, no expressions
+ * @returns {string} the text safe as Markdown prose: no HTML tags
  */
 function prose(text) {
-  return (text ?? '').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('{', '\\{').replaceAll('}', '\\}')
+  return (text ?? '').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 }
 
 /**
@@ -68,7 +68,7 @@ function cell(text) {
 }
 
 /**
- * @param {string} text text shown as inline code in a table cell, where MDX takes it literally
+ * @param {string} text text shown as inline code in a table cell, where Markdown takes it literally
  * @returns {string} the text safe for that cell
  */
 function codeCell(text) {

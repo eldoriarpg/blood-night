@@ -4,7 +4,7 @@ description: Every permission of BloodNight and what it allows.
 sidebar_position: 2
 ---
 
-{/* Made by scripts/generate-docs.mjs. Change the plugin, then run ./toolchain.sh docs-generate. */}
+<!-- Made by scripts/generate-docs.mjs. Change the plugin, then run ./toolchain.sh docs-generate. -->
 
 # Permissions
 

@@ -4,7 +4,7 @@ description: Every node you can use in a mob's graph, by group.
 sidebar_position: 0
 ---
 
-{/* Made by scripts/generate-docs.mjs. Change the plugin, then run ./toolchain.sh docs-generate. */}
+<!-- Made by scripts/generate-docs.mjs. Change the plugin, then run ./toolchain.sh docs-generate. -->
 
 # Nodes
 

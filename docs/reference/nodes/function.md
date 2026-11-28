@@ -4,7 +4,7 @@ description: "Chance and cooldown: every node of this group, with its inputs and
 sidebar_position: 2
 ---
 
-{/* Made by scripts/generate-docs.mjs. Change the plugin, then run ./toolchain.sh docs-generate. */}
+<!-- Made by scripts/generate-docs.mjs. Change the plugin, then run ./toolchain.sh docs-generate. -->
 
 # Chance and cooldown
 
