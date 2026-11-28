@@ -1,65 +1,15 @@
-name: Documentation
+name: Docs
 
 on:
   push:
-    branches: [main]
-    paths: ['docs/**', 'plugin/resourcepack/**', 'plugin/api/**', '.github/workflows/docs.yml']
-  workflow_dispatch:
-
-env:
-  JAVA_VERSION: 25
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
+    paths: ['docs/**', '.github/workflows/docs.yml']
+  pull_request:
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    name: Build the site
-    defaults:
-      run:
-        working-directory: docs
-    steps:
-      - uses: actions/checkout@v7
-      - name: Set up JDK
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: ${{ env.JAVA_VERSION }}
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
-      - name: Build the javadoc
-        working-directory: .
-        run: ./gradlew :api:javadoc
-      - name: Set up Node
-        uses: actions/setup-node@v5
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: docs/package-lock.json
-      - name: Install
-        run: npm ci
-      - name: Build
-        run: npm run build
-      - name: Upload the site
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: docs/build
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    name: Publish to GitHub Pages
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v5
+  docs:
+    uses: rainbowdashlabs/docs-hub/.github/workflows/space.yml@v1
+    with:
+      hub-repository: eldoriarpg/docs
+      app-id: ${{ vars.DOCS_APP_ID }}
+    secrets:
+      DOCS_APP_PRIVATE_KEY: ${{ secrets.DOCS_APP_PRIVATE_KEY }}
