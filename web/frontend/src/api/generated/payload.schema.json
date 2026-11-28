@@ -416,7 +416,7 @@
             "prompt" : "<red>BloodNight would like to show its blood nights with a few extra effects.",
             "required" : false,
             "translateMobNames" : true,
-            "url" : "https://bloodnight.docs.eldoria.de/pack/bloodnight.zip"
+            "url" : "https://github.com/eldoriarpg/blood-night/releases/latest/download/bloodnight.zip"
           }
         },
         "placeholders" : {
@@ -2418,7 +2418,7 @@
         },
         "url" : {
           "type" : "string",
-          "default" : "https://bloodnight.docs.eldoria.de/pack/bloodnight.zip"
+          "default" : "https://github.com/eldoriarpg/blood-night/releases/latest/download/bloodnight.zip"
         },
         "required" : {
           "type" : "boolean",
