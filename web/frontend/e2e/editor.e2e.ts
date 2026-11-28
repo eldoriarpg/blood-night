@@ -1269,7 +1269,7 @@ test('the footer switches colours and language', async ({page}) => {
     const stage = await stageEditor(page)
     await page.goto(stage.link)
     const footer = page.getByRole('contentinfo')
-    await expect(footer.getByRole('link', {name: 'Docs'})).toHaveAttribute('href', /bloodnight\.docs/)
+    await expect(footer.getByRole('link', {name: 'Docs'})).toHaveAttribute('href', 'https://docs.eldoria.de/blood-night')
 
     await footer.getByRole('button', {name: 'Switch to light colours'}).click()
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
