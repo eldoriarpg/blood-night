@@ -4,7 +4,7 @@ description: "Players: every node of this group, with its inputs and outputs."
 sidebar_position: 14
 ---
 
-{/* Made by scripts/generate-docs.mjs. Change the plugin, then run ./toolchain.sh docs-generate. */}
+<!-- Made by scripts/generate-docs.mjs. Change the plugin, then run ./toolchain.sh docs-generate. -->
 
 # Players
 
@@ -144,7 +144,7 @@ Changes the properties of a Player that are given, the others stay as they are, 
 | Listening Plugin Channels | Set&lt;Text&gt; | Gets a set containing all the Plugin Channels that this client is listening on. |
 | Location | Location | Gets the player's current location. |
 | Main Hand | MainHand | Gets the player's selected main hand |
-| Name | Text | \{@inheritDoc\} |
+| Name | Text | {@inheritDoc} |
 | Online | Boolean | Checks if this player is currently online It should be noted that this will return true if any instance of this player is online! |
 | Ping | Integer | Gets the player's estimated ping in milliseconds. |
 | Player | Player | Gets a Player object that this represents, if there is one If the player is online, this will return that player. |
@@ -233,7 +233,7 @@ Changes the properties of a Player that are given, the others stay as they are, 
 | Default Gravity | Number | Returns the default acceleration due to gravity (in blocks per tick). |
 | Empty | Boolean | Check if a vehicle has passengers. |
 | Entity Id | Integer | Returns the network protocol ID for this entity. |
-| Entity Spawn Reason | SpawnReason | \{@return the org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason that initially spawned this entity or null if not yet spawned\} |
+| Entity Spawn Reason | SpawnReason | {@return the org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason that initially spawned this entity or null if not yet spawned} |
 | Facing | BlockFace | Get the closest cardinal BlockFace direction an entity is currently facing. |
 | Fall Distance | Float | Returns the distance this entity has fallen |
 | Fire Ticks | Integer | Returns the entity's current fire ticks (ticks before the entity stops being on fire). |
@@ -262,7 +262,7 @@ Changes the properties of a Player that are given, the others stay as they are, 
 | Pitch | Float | Gets this entity's pitch |
 | Portal Cooldown | Integer | Gets the period of time (in ticks) before this entity can use a portal. |
 | Pose | Pose | Gets the entity's current pose. |
-| Removal Reason | RemovalReason | \{@return the reason this entity was removed\} |
+| Removal Reason | RemovalReason | {@return the reason this entity was removed} |
 | Remove Event Cause | Cause | Gets the cause used for this entity's remove event. |
 | Scoreboard Entry Name | Text | Gets the string name of the entity used to track it in Scoreboards. |
 | Scoreboard Tags | Set&lt;Text&gt; | Returns a set of tags for this entity. |
@@ -359,7 +359,7 @@ Reads the properties of a Player
 | Listening Plugin Channels | Set&lt;Text&gt; | Gets a set containing all the Plugin Channels that this client is listening on. |
 | Location | Location | Gets the player's current location. |
 | Main Hand | MainHand | Gets the player's selected main hand |
-| Name | Text | \{@inheritDoc\} |
+| Name | Text | {@inheritDoc} |
 | Online | Boolean | Checks if this player is currently online It should be noted that this will return true if any instance of this player is online! |
 | Ping | Integer | Gets the player's estimated ping in milliseconds. |
 | Player | Player | Gets a Player object that this represents, if there is one If the player is online, this will return that player. |
@@ -448,7 +448,7 @@ Reads the properties of a Player
 | Default Gravity | Number | Returns the default acceleration due to gravity (in blocks per tick). |
 | Empty | Boolean | Check if a vehicle has passengers. |
 | Entity Id | Integer | Returns the network protocol ID for this entity. |
-| Entity Spawn Reason | SpawnReason | \{@return the org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason that initially spawned this entity or null if not yet spawned\} |
+| Entity Spawn Reason | SpawnReason | {@return the org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason that initially spawned this entity or null if not yet spawned} |
 | Facing | BlockFace | Get the closest cardinal BlockFace direction an entity is currently facing. |
 | Fall Distance | Float | Returns the distance this entity has fallen |
 | Fire Ticks | Integer | Returns the entity's current fire ticks (ticks before the entity stops being on fire). |
@@ -477,7 +477,7 @@ Reads the properties of a Player
 | Pitch | Float | Gets this entity's pitch |
 | Portal Cooldown | Integer | Gets the period of time (in ticks) before this entity can use a portal. |
 | Pose | Pose | Gets the entity's current pose. |
-| Removal Reason | RemovalReason | \{@return the reason this entity was removed\} |
+| Removal Reason | RemovalReason | {@return the reason this entity was removed} |
 | Remove Event Cause | Cause | Gets the cause used for this entity's remove event. |
 | Scoreboard Entry Name | Text | Gets the string name of the entity used to track it in Scoreboards. |
 | Scoreboard Tags | Set&lt;Text&gt; | Returns a set of tags for this entity. |
@@ -509,7 +509,7 @@ Reads the properties of a Player
 
 `player.run_command`
 
-Runs a command as a player, with their permissions. \{player\}, \{world\}, \{x\}, \{y\} and \{z\} are filled in like for Run Command
+Runs a command as a player, with their permissions. {player}, {world}, {x}, {y} and {z} are filled in like for Run Command
 
 | In | Type | What it is |
 |---|---|---|

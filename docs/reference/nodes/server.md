@@ -4,7 +4,7 @@ description: "server: every node of this group, with its inputs and outputs."
 sidebar_position: 18
 ---
 
-{/* Made by scripts/generate-docs.mjs. Change the plugin, then run ./toolchain.sh docs-generate. */}
+<!-- Made by scripts/generate-docs.mjs. Change the plugin, then run ./toolchain.sh docs-generate. -->
 
 # server
 
@@ -24,11 +24,11 @@ Goes on with: **Next**
 
 `server.run_command`
 
-Runs a command as the console, e.g. to use another plugin. \{player\} is the player's name, \{world\}, \{x\}, \{y\} and \{z\} where the mob stands
+Runs a command as the console, e.g. to use another plugin. {player} is the player's name, {world}, {x}, {y} and {z} where the mob stands
 
 | In | Type | What it is |
 |---|---|---|
 | Command | Text | The command, without the slash |
-| Player (optional) | Player | The player \{player\} stands for; leave it empty when there is none |
+| Player (optional) | Player | The player {player} stands for; leave it empty when there is none |
 
 Goes on with: **Next**

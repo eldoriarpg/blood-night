@@ -4,7 +4,7 @@ description: Every setting of BloodNight with its default value.
 sidebar_position: 1
 ---
 
-{/* Made by scripts/generate-docs.mjs. Change the plugin, then run ./toolchain.sh docs-generate. */}
+<!-- Made by scripts/generate-docs.mjs. Change the plugin, then run ./toolchain.sh docs-generate. -->
 
 # Settings
 
