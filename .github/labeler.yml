@@ -52,6 +52,7 @@
           - "README.md"
           - "CONTRIBUTING.md"
           - "docs/**"
+          - "scripts/**"
 "ci":
   - changed-files:
       - any-glob-to-any-file:

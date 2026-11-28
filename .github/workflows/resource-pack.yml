@@ -13,7 +13,7 @@ jobs:
     name: Attach the resource pack to the release
     defaults:
       run:
-        working-directory: docs
+        working-directory: scripts
     steps:
       - uses: actions/checkout@v7
         with:
@@ -23,15 +23,13 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: docs/package-lock.json
+          cache-dependency-path: scripts/package-lock.json
       - name: Install
         run: npm ci
       - name: Pack
-        env:
-          TZ: UTC
-        run: node scripts/pack.mjs
+        run: node pack-resourcepack.mjs
       - name: Upload
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG" static/pack/bloodnight.zip --clobber --repo "$GITHUB_REPOSITORY"
+        run: gh release upload "$TAG" ../build/resourcepack/bloodnight.zip --clobber --repo "$GITHUB_REPOSITORY"

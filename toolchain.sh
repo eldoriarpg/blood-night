@@ -4,6 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 FRONTEND="$ROOT/web/frontend"
 DOCS="$ROOT/docs"
+SCRIPTS="$ROOT/scripts"
 COMPOSE=(docker compose -p bloodnight -f "$ROOT/.docker/compose.dev.yaml")
 COMMAND_GROUPS=(be fe docs docker)
 
@@ -47,13 +48,13 @@ Frontend (web/frontend)
   fe-e2e1 <pattern>     The end-to-end stories matching a pattern, in chromium
   fe-e2e-install        Downloads the browsers of the end-to-end stories (nix provides them already)
 
-Documentation (docs, Docusaurus)
-  docs-install          npm install for the documentation site
+Documentation (docs/, shown on docs.eldoria.de/blood-night)
+  docs-install          npm install for the scripts that write the reference pages and the resource pack
   docs-install-clean    npm ci, as CI does
-  docs-dev              Dev server on http://localhost:4001
   docs-generate         Builds the catalog and plugin descriptor, then rewrites the reference pages
   docs-check            Fails when the reference pages are stale
-  docs-build            The static site in docs/build; fails on broken links
+  docs-dev              The docs hub dev server with these pages; DOCS_HUB is a checkout of eldoriarpg/docs
+  docs-build            The docs hub built with these pages; fails on broken links; needs DOCS_HUB
 
 Generated files
   api-types             Payload schema, API description and the frontend types, after changing a record or a
@@ -68,7 +69,7 @@ Docker for local testing (.docker/compose.dev.yaml; .docker/compose.prod.yaml is
   docker-logs [service] Follows the logs
 
 Everything
-  verify                be-build, fe-test, fe-build, docs-check and docs-build: what CI checks
+  verify                be-build, fe-test, fe-build and docs-check: what CI checks besides the docs hub build
   doctor                Shows how commands run here and whether Java, Node.js and Docker are fit
 HELP
 }
@@ -145,7 +146,13 @@ fe() {
 
 docs() {
     needs_node
-    cd "$DOCS"
+    cd "$SCRIPTS"
+}
+
+hub() {
+    needs_node
+    cd "${DOCS_HUB:?DOCS_HUB must point at a checkout of eldoriarpg/docs}"
+    export HUB_SOURCE_BLOOD_NIGHT="$DOCS"
 }
 
 be() {
@@ -205,22 +212,22 @@ case "$cmd" in
     fe-e2e-install)   fe; run npx playwright install --with-deps chromium firefox ;;
     docs-install)       docs; run npm install "$@" ;;
     docs-install-clean) docs; run npm ci "$@" ;;
-    docs-dev)           be; run ./gradlew :api:javadoc -q; docs; run npm start -- "$@" ;;
     docs-generate)
         be
         run ./gradlew :catalog:generateCatalog :core:generatePaperPluginDescription -q
         docs
-        run node scripts/generate.mjs
+        run node generate-docs.mjs
         ;;
-    docs-check)         docs; run node scripts/generate.mjs --check ;;
-    docs-build)         be; run ./gradlew :api:javadoc -q; docs; run npm run build ;;
+    docs-check)         docs; run node generate-docs.mjs --check ;;
+    docs-dev)           hub; run npm start -- "$@" ;;
+    docs-build)         hub; run npm run build ;;
     api-types)
         be
         run ./gradlew :core:generatePayloadSchema :web-backend:generateApiSpec -q
         fe
         run node scripts/generate-api-types.mjs
         ;;
-    docker-up)      docs; run node scripts/pack.mjs; "${COMPOSE[@]}" up -d --build ;;
+    docker-up)      docs; run node pack-resourcepack.mjs; "${COMPOSE[@]}" up -d --build ;;
     docker-db)      "${COMPOSE[@]}" up -d postgres ;;
     docker-backend) "${COMPOSE[@]}" up -d --build postgres backend ;;
     docker-down)    "${COMPOSE[@]}" down ;;
@@ -231,7 +238,6 @@ case "$cmd" in
         "$0" fe-test
         "$0" fe-build
         "$0" docs-check
-        "$0" docs-build
         ;;
     doctor)         doctor ;;
     help|-h|--help) usage ;;
