@@ -19,7 +19,8 @@ version tags are verified on push.
 The version comes from git (PublishData): a tag `v1.2.0` builds `1.2.0`, everything else builds the next version in
 `gradle.properties` with `-SNAPSHOT`. Never set a version in a build script. Pushes to `main` and version tags
 publish the API to EldoNexus (`maven-releases` / `maven-snapshots`) and the plugin jar to its internal repositories.
-After a release, raise `version` in `gradle.properties` to the next one.
+Publishing a GitHub release attaches the resource pack as `bloodnight.zip`; `releases/latest/download/bloodnight.zip`
+serves the one of the newest release. After a release, raise `version` in `gradle.properties` to the next one.
 
 ## Toolchain
 
