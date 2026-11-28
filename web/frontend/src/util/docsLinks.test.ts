@@ -15,12 +15,12 @@ describe('docsLink', () => {
             const link = docsLink(area)
             expect(link.startsWith(DOCS_URL + '/')).toBe(true)
             const page = link.slice(DOCS_URL.length + 1).split('#')[0]
-            expect(existsSync(resolve(__dirname, '../../../../docs/docs', page + '.md')), page).toBe(true)
+            expect(existsSync(resolve(__dirname, '../../../../docs', page + '.md')), page).toBe(true)
         }
     })
 })
 
-const DOCS = resolve(__dirname, '../../../../docs/docs')
+const DOCS = resolve(__dirname, '../../../../docs')
 
 function anchors(page: string): string[] {
     return readFileSync(resolve(DOCS, page + '.md'), 'utf8').split('\n').filter(line => /^#{2,3} /.test(line)).map(line => headingSlug(line.replace(/^#+ /, '')))

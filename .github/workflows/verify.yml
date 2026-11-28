@@ -137,19 +137,16 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Build the node catalog and the plugin descriptor
-        run: ./gradlew :catalog:generateCatalog :core:generatePaperPluginDescription :api:javadoc
+        run: ./gradlew :catalog:generateCatalog :core:generatePaperPluginDescription
       - name: Set up Node
         uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: docs/package-lock.json
+          cache-dependency-path: scripts/package-lock.json
       - name: Install
-        working-directory: docs
+        working-directory: scripts
         run: npm ci
       - name: Check the reference pages
-        working-directory: docs
-        run: node scripts/generate.mjs --check
-      - name: Build the site
-        working-directory: docs
-        run: npm run build
+        working-directory: scripts
+        run: node generate-docs.mjs --check

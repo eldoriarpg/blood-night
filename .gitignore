@@ -114,3 +114,4 @@ gradle-app.setting
 /test-results/
 /plugin/core/run-folia/
 .kotlin/
+/scripts/node_modules/

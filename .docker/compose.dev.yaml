@@ -64,7 +64,7 @@ services:
   pack:
     image: nginx:alpine
     volumes:
-      - ../docs/static/pack:/usr/share/nginx/html:ro
+      - ../build/resourcepack:/usr/share/nginx/html:ro
     ports:
       - "127.0.0.1:${PACK_PORT:-8765}:80"
 
